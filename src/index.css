@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background-primary text-text-primary;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background-secondary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-background-accent rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-accent-blue/50;
+}
+
+.section-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20;
+}
+
+.nav-link {
+  @apply relative px-3 py-2 text-text-secondary hover:text-text-primary transition-colors duration-300;
+}
+
+.nav-link::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-0 h-0.5 bg-accent-blue transition-all duration-300;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  @apply w-full;
+}
+
+.nav-link.active {
+  @apply text-text-primary;
+}
+
+.dropdown {
+  @apply invisible opacity-0 absolute top-full -right-4 mt-2 w-48 rounded-md shadow-lg bg-background-secondary ring-1 ring-black ring-opacity-5 transition-all duration-200 transform scale-95 origin-top-right;
+}
+
+.dropdown.open {
+  @apply visible opacity-100 scale-100;
+}
+
+.card {
+  @apply bg-background-secondary rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-all duration-300;
+}
+
+.card:hover {
+  @apply -translate-y-1;
+}
+
+.tech-tag {
+  @apply inline-block text-xs px-2 py-1 rounded-full font-mono mr-2 mb-2;
+}
+
+/* Project card gradient overlay */
+.project-card::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-t from-background-primary via-transparent to-transparent opacity-0 transition-opacity duration-300;
+}
+
+.project-card:hover::before {
+  @apply opacity-100;
+}
